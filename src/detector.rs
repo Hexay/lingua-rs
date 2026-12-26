@@ -1133,6 +1133,7 @@ fn search_unique_ngrams(
     language: Language,
     ngrams: &HashSet<NgramRef>,
 ) -> Option<Language> {
+    load_count_model(language_models, language, NgramCountModelType::Unique);
     match language_models.get(&language) {
         Some(entry) => ngrams
             .iter()
@@ -1151,6 +1152,7 @@ fn search_most_common_ngrams(
     if !is_built_from_one_language {
         return None;
     }
+    load_count_model(language_models, language, NgramCountModelType::MostCommon);
     match language_models.get(&language) {
         Some(entry) => ngrams
             .iter()
